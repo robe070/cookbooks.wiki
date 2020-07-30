@@ -66,7 +66,12 @@ Trigger on Submit the PR
 Refer [https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/test-toolkit](https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/test-toolkit)
 
 # Cost for Microsoft Hosted Agents
-https://imgur.com/qqkznVO
+The prices increase 40$ for Microsoft and 15$ for each self-hosted agents.
+
+![Microsoft Hosted Agents Pricing](https://i.imgur.com/qqkznVO.png)
+
+**Reference:**
+https://azure.microsoft.com/en-us/pricing/details/devops/azure-devops-services/
 
 # Future Prospect
 1. Preview and Release Automated using the Pipelines
