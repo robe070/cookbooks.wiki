@@ -14,7 +14,7 @@ Param(
     [Parameter(Mandatory=$true)] [ValidateSet("Azure","AWS")] [String] $CloudName
 )
 ```
-7. Always put the opening brace of a script block on the end of the previous line. Here is the [explanation](https://stackoverflow.com/questions/47026419/does-powershell-require-the-opening-curly-brace-of-a-script-block-to-be-on-the-s)  as to why you sometimes must do it. For consistency its been made mandatory
+7. Always put the opening brace of a script block on the end of the previous line. Here is the [explanation](https://stackoverflow.com/questions/47026419/does-powershell-require-the-opening-curly-brace-of-a-script-block-to-be-on-the-s)  as to why you sometimes must do it. For consistency its been made mandatory. Not just witin Powershell but also with Pester tests which are fundamentally reliant on script blocks and require the brace on the end of the previous line.
 ```Powershell
         foreach ( $JSMInstance in $JSM) {
             # $JSMInstance.PathName
