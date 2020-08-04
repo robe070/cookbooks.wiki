@@ -6,7 +6,7 @@ Target Repository:
 https://github.com/robe070/cookbooks/tree/feature/azure-images
 
 2. Template Pipeline
-The idea is to test the Template before deployment to the Azure Marketplace. This Pipeline should run the tests on the Template using the ARM template test toolkit.
+The idea is to test the Template before `publishing` to the Azure Marketplace. This Pipeline should run the tests on the Template using the ARM template test toolkit.
 
 **Reference**:
 https://github.com/robe070/cookbooks/issues/19
@@ -15,26 +15,26 @@ https://github.com/robe070/cookbooks/issues/19
 https://github.com/robe070/azure-quickstart-templates
 
 ## Image Pipeline
-The role of pipelines is to build and test all six images with a provision to run the Pipeline for selected images manually. 
-There can be two flows
+The role of this pipeline is to build and test all six images with a provision to run the Pipeline for selected images manually. 
+There can be two flows:
 1. `Automated Flow with staging points` ~~With Manual Intervention~~ `Is this the main pipeline thats automatically run when an event in the repo occurs like a push or PR?`
    1. Build Custom Image -> Test Custom Image -> Test Custom Image Deployment using Template ~~-> Test Custom Image in regions~~
 
       `-> Wait for Image to be in Preview`
 
-      -> Manual Preview Deployment -> Test Preview Image Deployment using Template `in regions`
+      -> Manual Preview Deployment -> Test Preview Image Deployment using `Production` Template `in regions`
 
       `-> Wait for Image to be in Production`
 
-      -> Manual Production Deployment -> Test Production Image Deployment using Template `in one USA Region`
+      -> Manual Production Deployment -> Test Production Image Deployment using `Production` Template `in one USA Region`
 
 2. `Separate Pipelines to be individually run on an ad hoc basis`
 
-   1. Build Custom Image -> Test Custom Image -> Test Custom Image Deployment using Template~~ -> Test Custom Image in regions~~
+   1. Build Custom Image -> Test Custom Image -> Test Custom Image Deployment using Git Repo Template ~~ -> Test Custom Image in regions~~
 
-   2. Manual Preview Deployment -> Test Preview Image Deployment using Template `in regions`
+   2. Manual Preview Deployment -> Test Preview Image Deployment using `Published` Template `in regions`
 
-   3. Manual Production Deployment -> Test Production Image Deployment using Template `in one USA Region`
+   3. Manual Production Deployment -> Test Production Image Deployment using `Published` Template `in one USA Region`
 
 Please find below modules used in the Azure Pipelines
 1. Variables:
@@ -77,7 +77,7 @@ This separate Azure Pipeline to verify the Azure QuickStart Template Repository 
 Repository:
 [https://github.com/robe070/azure-quickstart-templates](https://github.com/robe070/azure-quickstart-templates)
 
-Trigger on Submit the PR
+Trigger on Submit the PR `Is this really the trigger? From which repo to which repo?`
 1. ARM Template Test Toolkit pipeline is running
 
    It provides the below recommendations (Sample Output):
@@ -93,11 +93,13 @@ Trigger on Submit the PR
 
    Refer https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/test-toolkit
 
-2. `sss`
-3. Manual Preview Task -> Test Preview Image Deployment using Template
-4. Manual Production Task -> Test Published Image Deployment using Template
+2. `Manual Pre-handover Task -> Test Git Repo Template Deployment using Template for all existing images, and using a mixed set of database options. That is, make sure the major options available in the template are tested`
+3. Manual Preview Task -> Test Preview `Template` Deployment using Template `in one USA region`
+4. Manual Production Task -> Test Published `Template` Deployment using Template `in one USA region`
 
-**Note:** #2 and #3 are a copy of the tests used in the Image Pipeline
+~~**Note:** #3 and #4 are a copy of the tests used in the Image Pipeline~~ `They are similar, but not exactly the same`
+
+`**Note:** Once the Solution Template has been published`
 
 # Cost for Microsoft Hosted Agents
 The prices increase 40$ for Microsoft and 15$ for each self-hosted agents.
@@ -108,4 +110,4 @@ The prices increase 40$ for Microsoft and 15$ for each self-hosted agents.
 https://azure.microsoft.com/en-us/pricing/details/devops/azure-devops-services/
 
 # Future Prospect
-1. Preview and Release Automated using the Pipelines
+1. Submitting image & template to Azure Marketplace fdor and Release Automated using the Pipelines
