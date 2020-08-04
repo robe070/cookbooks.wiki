@@ -1,12 +1,12 @@
 # Introduction
 This section covers the discussion on the design and implementation around the Azure Pipelines. There can be two possible Pipelines.
-1. Azure Scalable Custom Image
+1. Image Pipeline
 The idea is to have simple pipelines that build the images, performs testing on the image (creating a VM and firing scripts, using templates for full integration tests) and outputs the image URLs artefacts.
 Target Repository: 
 https://github.com/robe070/cookbooks/tree/feature/azure-images
 
-2. Azure Scalable Marketplace Image
-The idea is to test the deployed images to the Azure Marketplace in the preview mode. This Pipeline should run the tests on the template using the ARM template test toolkit.
+2. Template Pipeline
+The idea is to test the Template before deployment to the Azure Marketplace. This Pipeline should run the tests on the Template using the ARM template test toolkit.
 
 **Reference**:
 https://github.com/robe070/cookbooks/issues/19
@@ -14,9 +14,19 @@ https://github.com/robe070/cookbooks/issues/19
 **Target Repository:** 
 https://github.com/robe070/azure-quickstart-templates
 
-## Azure Scalable Custom Image
+## Image Pipeline
 The role of pipelines is to build and test all six images with a provision to run the Pipeline for selected images manually. 
+There can be two flows
+1. With Manual Intervention
+> Build Custom Image -> Test Custom Image -> Test Custom Image Deployment using Templates -> Test Custom Image in regions ->
+> Manual Preview Deployment -> Test Preview Image -> Test Preview Image Deployment using Templates -> Test Preview Image in regions
+2. Without Manual Intervention using a separate Pipeline
 
+> Build Custom Image -> Test Custom Image -> Test Custom Image Deployment using Templates -> Test Custom Image in regions
+
+> Manual Preview Deployment -> Test Preview Image -> Test Preview Image Deployment using Templates -> Test Preview Image in regions
+
+Please find below modules used in the Azure Pipelines
 1. Variables:
 The use of Azure Pipeline variables to control the Pipeline.
 
@@ -34,6 +44,10 @@ All Tests script that executes all the tests.
 
     **Note**: Azure Pipelines Graphical UI is dependent on Test Frameworks.
 
+The tests consist of testing each image with the below options
+* Test Image (which verifies each image by deploying in the VM)
+* Test Deployment (which run Tests against each image post-deployment with proper stack using Templates - with an option to check for multiple regions)
+
 4. End of the Pipeline:
 Run the build, tests, templates tests and generate the image URLs as Artefacts.
 
@@ -44,8 +58,10 @@ Suggestion: We can create a new Resource Group based on the version variable tha
 3. Continue on Error strategy to publish the six artefacts
 4. Customize running selective images.
 5. Manual Run of Pipeline is the way to go.
+6. Handling of multiple regions using deployment stack options for any particular Image.
 
-## Azure Scalable Marketplace Image
+
+## Template Pipeline
 This separate Azure Pipeline to verify the Azure QuickStart Template Repository which validates the templates.
 
 Repository:
@@ -55,13 +71,20 @@ Trigger on Submit the PR
 1. ARM Template Test Toolkit pipeline is running
 2. Provide recommendations
 
+**Sample Output**
 `[+] adminUsername Should Not Be A Literal (24 ms)`
+
 `[+] apiVersions Should Be Recent (18 ms)`
+
 `[+] artifacts parameter (16 ms)`
+
 `[+] DeploymentTemplate Schema Is Correct (17 ms)`
+
 `[+] IDs Should Be Derived From ResourceIDs (15 ms)`
+
 `[-] Location Should Not Be Hardcoded (41 ms)`
-     `azuredeploy.json must use the location parameter, not resourceGroup().location (except when used as a default value in the main template)`
+
+     `azuredeploy.json must use the location parameter, not resourceGroup().location (except when used as a default value in the main Template)`
 
 Refer [https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/test-toolkit](https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/test-toolkit)
 
