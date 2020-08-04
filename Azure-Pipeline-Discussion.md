@@ -18,7 +18,7 @@ https://github.com/robe070/azure-quickstart-templates
 The role of pipelines is to build and test all six images with a provision to run the Pipeline for selected images manually. 
 There can be two flows
 1. With Manual Intervention
-> Build Custom Image -> Test Custom Image -> Test Custom Image Deployment using Templates -> Test Custom Image in regions ->
+> Build Custom Image -> Test Custom Image -> Test Custom Image Deployment using Templates -> ~~Test Custom Image in regions ->~~
 > Manual Preview Deployment -> Test Preview Image Deployment using Templates ->
 > Manual Production Deployment -> Test Production Image Deployment using Templates 
 
