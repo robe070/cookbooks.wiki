@@ -19,12 +19,16 @@ The role of pipelines is to build and test all six images with a provision to ru
 There can be two flows
 1. With Manual Intervention
 > Build Custom Image -> Test Custom Image -> Test Custom Image Deployment using Templates -> Test Custom Image in regions ->
-> Manual Preview Deployment -> Test Preview Image -> Test Preview Image Deployment using Templates -> Test Preview Image in regions
+> Manual Preview Deployment -> Test Preview Image Deployment using Templates ->
+> Manual Production Deployment -> Test Production Image Deployment using Templates 
+
 2. Without Manual Intervention using a separate Pipeline
 
 > Build Custom Image -> Test Custom Image -> Test Custom Image Deployment using Templates -> Test Custom Image in regions
 
-> Manual Preview Deployment -> Test Preview Image -> Test Preview Image Deployment using Templates -> Test Preview Image in regions
+> Manual Preview Deployment -> Test Preview Image Deployment using Templates
+
+> Manual Production Deployment -> Test Production Image Deployment using Templates
 
 Please find below modules used in the Azure Pipelines
 1. Variables:
@@ -36,9 +40,9 @@ Use of Azure Windows Agents to run the build tasks
 3. Tests:
 Preferred to use the Pester Powershell Module to run the Tests or use of Common Powershell script that executes all the tests as a separate task.
 Specify version for the Pester PS Module.
-    * Paster
-Introduce PasterTest.ps1 consists of the tests for each PS Test Script and generates NUnit.xml which is used by the Pipeline.
- `>PasterTest.ps1 -output outputresults.xml`
+    * Pester
+Introduce PesterTest.ps1 consists of the tests for each PS Test Script and generates NUnit.xml which is used by the Pipeline.
+ `>PesterTest.ps1 -output outputresults.xml`
     * Common PS Test Script
 All Tests script that executes all the tests.
 
@@ -69,9 +73,9 @@ Repository:
 
 Trigger on Submit the PR
 1. ARM Template Test Toolkit pipeline is running
-2. Provide recommendations
 
-**Sample Output**
+   It provides the below recommendations (Sample Output):
+
 `[+] adminUsername Should Not Be A Literal (24 ms)`
 
 `[+] apiVersions Should Be Recent (18 ms)`
@@ -87,6 +91,11 @@ Trigger on Submit the PR
      `azuredeploy.json must use the location parameter, not resourceGroup().location (except when used as a default value in the main Template)`
 
 Refer [https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/test-toolkit](https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/test-toolkit)
+
+2. Manual Preview Task -> Test Preview Image Deployment using Templates
+3. Manual Production Task -> Test Published Image Deployment using Templates
+
+**Note:** #2 and #3 are a copy of the tests used in the Image Pipeline
 
 # Cost for Microsoft Hosted Agents
 The prices increase 40$ for Microsoft and 15$ for each self-hosted agents.
