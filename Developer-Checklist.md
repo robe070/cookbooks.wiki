@@ -30,3 +30,4 @@ Param(
 
 #### [Checklist] Pester 
 1. scripts with Pester tests should end with `.Tests.ps1`
+2. Always put the opening brace of a script block on the end of the previous line. See Cookbooks Commit Checklist for more explanation.
