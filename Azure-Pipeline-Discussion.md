@@ -110,4 +110,4 @@ The prices increase 40$ for Microsoft and 15$ for each self-hosted agents.
 https://azure.microsoft.com/en-us/pricing/details/devops/azure-devops-services/
 
 # Future Prospect
-1. Submitting image & template to Azure Marketplace programmatically, using the Pipelines, for both Preview and Publish steps.
+1. `Submitting image & template to Azure Marketplace programmatically, using the Pipelines, for both Preview and Publish steps.`
