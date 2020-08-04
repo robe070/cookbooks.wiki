@@ -17,18 +17,24 @@ https://github.com/robe070/azure-quickstart-templates
 ## Image Pipeline
 The role of pipelines is to build and test all six images with a provision to run the Pipeline for selected images manually. 
 There can be two flows
-1. With Manual Intervention
-> Build Custom Image -> Test Custom Image -> Test Custom Image Deployment using Templates -> ~~Test Custom Image in regions ->~~
-> Manual Preview Deployment -> Test Preview Image Deployment using Templates ->
-> Manual Production Deployment -> Test Production Image Deployment using Templates 
+1. `Automated Flow with staging points` ~~With Manual Intervention~~ `Is this the main pipeline thats automatically run when an event in the repo occurs like a push or PR?`
+   1. Build Custom Image -> Test Custom Image -> Test Custom Image Deployment using Template ~~-> Test Custom Image in regions~~
 
-2. Without Manual Intervention using a separate Pipeline
+      `-> Wait for Image to be in Preview`
 
-> Build Custom Image -> Test Custom Image -> Test Custom Image Deployment using Templates -> Test Custom Image in regions
+      -> Manual Preview Deployment -> Test Preview Image Deployment using Template `in regions`
 
-> Manual Preview Deployment -> Test Preview Image Deployment using Templates
+      `-> Wait for Image to be in Production`
 
-> Manual Production Deployment -> Test Production Image Deployment using Templates
+      -> Manual Production Deployment -> Test Production Image Deployment using Template `in one USA Region`
+
+2. `Separate Pipelines to be individually run on an ad hoc basis`
+
+   1. Build Custom Image -> Test Custom Image -> Test Custom Image Deployment using Template~~ -> Test Custom Image in regions~~
+
+   2. Manual Preview Deployment -> Test Preview Image Deployment using Template `in regions`
+
+   3. Manual Production Deployment -> Test Production Image Deployment using Template `in one USA Region`
 
 Please find below modules used in the Azure Pipelines
 1. Variables:
@@ -75,25 +81,21 @@ Trigger on Submit the PR
 1. ARM Template Test Toolkit pipeline is running
 
    It provides the below recommendations (Sample Output):
+```
+[+] adminUsername Should Not Be A Literal (24 ms)
+[+] apiVersions Should Be Recent (18 ms)
+[+] artifacts parameter (16 ms)
+[+] DeploymentTemplate Schema Is Correct (17 ms)
+[+] IDs Should Be Derived From ResourceIDs (15 ms)
+[-] Location Should Not Be Hardcoded (41 ms)
+     azuredeploy.json must use the location parameter, not resourceGroup().location (except when used as a default value in the main Template)
+```
 
-`[+] adminUsername Should Not Be A Literal (24 ms)`
+   Refer https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/test-toolkit
 
-`[+] apiVersions Should Be Recent (18 ms)`
-
-`[+] artifacts parameter (16 ms)`
-
-`[+] DeploymentTemplate Schema Is Correct (17 ms)`
-
-`[+] IDs Should Be Derived From ResourceIDs (15 ms)`
-
-`[-] Location Should Not Be Hardcoded (41 ms)`
-
-     `azuredeploy.json must use the location parameter, not resourceGroup().location (except when used as a default value in the main Template)`
-
-Refer [https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/test-toolkit](https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/test-toolkit)
-
-2. Manual Preview Task -> Test Preview Image Deployment using Templates
-3. Manual Production Task -> Test Published Image Deployment using Templates
+2. `sss`
+3. Manual Preview Task -> Test Preview Image Deployment using Template
+4. Manual Production Task -> Test Published Image Deployment using Template
 
 **Note:** #2 and #3 are a copy of the tests used in the Image Pipeline
 
