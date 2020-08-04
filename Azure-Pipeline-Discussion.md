@@ -63,8 +63,8 @@ Run the build, tests, templates tests and generate the image URLs as Artefacts.
 
 ### Design Considerations for the Azure Pipeline
 1. Ability to create and use the new Resource Group for the images run using Azure Pipeline.
-Suggestion: We can create a new Resource Group based on the version variable that gets incremented on each build.
-2. Each Image creation and testing is a separate job run by a different Agent to fasten the deployment.
+Suggestion: We can create a new Resource Group based on the `VersionText specified to build the image`.
+2. Each Image creation and testing is a separate job run by a different Agent to quicken the deployment.
 3. Continue on Error strategy to publish the six artefacts
 4. Customize running selective images.
 5. Manual Run of Pipeline is the way to go.
@@ -110,4 +110,4 @@ The prices increase 40$ for Microsoft and 15$ for each self-hosted agents.
 https://azure.microsoft.com/en-us/pricing/details/devops/azure-devops-services/
 
 # Future Prospect
-1. Submitting image & template to Azure Marketplace fdor and Release Automated using the Pipelines
+1. Submitting image & template to Azure Marketplace programmatically, using the Pipelines, for both Preview and Publish steps.
