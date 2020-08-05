@@ -17,24 +17,24 @@ https://github.com/robe070/azure-quickstart-templates
 ## Image Pipeline
 The role of this pipeline is to build and test all six images with a provision to run the Pipeline for selected images manually. 
 There can be two flows:
-1. `Automated Flow with staging points` ~~With Manual Intervention~~ `Is this the main pipeline thats automatically run when an event in the repo occurs like a push or PR?`
-   1. Build Custom Image -> Test Custom Image -> Test Custom Image Deployment using Template ~~-> Test Custom Image in regions~~
+1. Automated Flow with staging points
+   1. Build Custom Image -> Test Custom Image -> Test Custom Image Deployment using using Git Repo Template
 
-      `-> Wait for Image to be in Preview`
+      -> Wait for Image to be in Preview
 
-      -> Manual Preview Deployment -> Test Preview Image Deployment using `Production` Template `in regions`
+      -> Test Preview Image Deployment using Production Template in regions
 
-      `-> Wait for Image to be in Production`
+      -> Wait for Image to be in Production
 
-      -> Manual Production Deployment -> Test Production Image Deployment using `Production` Template `in one USA Region`
+      -> Test Production Image Deployment using Production Template in one USA Region
 
-2. `Separate Pipelines to be individually run on an ad hoc basis`
+2. Separate Pipelines to be individually run on an ad hoc basis
 
-   1. Build Custom Image -> Test Custom Image -> Test Custom Image Deployment using Git Repo Template ~~ -> Test Custom Image in regions~~
+   1. Build Custom Image -> Test Custom Image -> Test Custom Image Deployment using Git Repo Template
 
-   2. Manual Preview Deployment -> Test Preview Image Deployment using `Published` Template `in regions`
+   2. Test Preview Image Deployment using Production Template in regions
 
-   3. Manual Production Deployment -> Test Production Image Deployment using `Published` Template `in one USA Region`
+   3. Test Production Image Deployment using Production Template in one USA Region
 
 Please find below modules used in the Azure Pipelines
 1. Variables:
@@ -93,7 +93,7 @@ Trigger on Submit the PR `Is this really the trigger? From which repo to which r
 
    Refer https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/test-toolkit
 
-2. `Manual Pre-handover Task -> Test Git Repo Template Deployment using Template for all existing images, and using a mixed set of database options. That is, make sure the major options available in the template are tested`
+2. Pre-handover Task - Prefer part of automated pipeline -> Test Git Repo Template Deployment using Template for all existing images, application gateway settings and using a mixed set of database options. That is, make sure the major options available in the template are tested.
 3. Manual Preview Task -> Test Preview `Template` Deployment using Template `in one USA region`
 4. Manual Production Task -> Test Published `Template` Deployment using Template `in one USA region`
 
