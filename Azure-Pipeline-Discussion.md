@@ -18,7 +18,12 @@ https://github.com/robe070/azure-quickstart-templates
 The role of this pipeline is to build and test all six images with a provision to run the Pipeline for selected images manually. 
 There can be two flows:
 1. Automated Flow with staging points
-   1. Build Custom Image -> Test Custom Image -> Test Custom Image Deployment using using Git Repo Template
+
+      -> Build Custom Image 
+
+      -> Test Custom Image 
+
+      -> Test Custom Image Deployment using using Git Repo Template
 
       -> Wait for Image to be in Preview
 
@@ -59,7 +64,7 @@ The tests consist of testing each image with the below options
 * Test Deployment (which run Tests against each image post-deployment with proper stack using Templates - with an option to check for multiple regions)
 
 4. End of the Pipeline:
-Run the build, tests, templates tests and generate the image URLs as Artefacts.
+Run the build, tests, templates tests and generate the image URLs as Artefacts. Delete the Resource Group.
 
 ### Design Considerations for the Azure Pipeline
 1. Ability to create and use the new Resource Group for the images run using Azure Pipeline.
@@ -78,7 +83,29 @@ Repository:
 [https://github.com/robe070/azure-quickstart-templates](https://github.com/robe070/azure-quickstart-templates)
 
 Trigger on Submit the PR `Is this really the trigger? From which repo to which repo?`
-1. ARM Template Test Toolkit pipeline is running
+1. Automated Pipeline with staging points
+
+      -> Run ARM Template Test Toolkit pipeline
+
+      -> Test Git Repo Template Deployment for a single instance of a LANSA stack using existing `Deploy-AzureResourceGroup.ps1` script
+
+      -> Wait for Template to be in Preview
+
+      -> Test Preview Template Deployment in one USA region for all existing Production images, application gateway settings and using a mixed set of database options. That is, make sure the major options available in the template are tested.
+
+      -> Wait for Template to be in Production
+
+      -> Test Production Template Deployment `in one USA region`
+
+2. Separate Pipelines to be individually run on an ad hoc basis
+
+   1. Test Preview Template Deployment in one USA region for all existing Production images, application gateway settings and using a mixed set of database options. That is, make sure the major options available in the template are tested.
+
+   2. Test Production Template Deployment `in one USA region`
+
+# Reference
+
+### Azure Template Test Toolkit Sample Output
 
    It provides the below recommendations (Sample Output):
 ```
@@ -91,23 +118,16 @@ Trigger on Submit the PR `Is this really the trigger? From which repo to which r
      azuredeploy.json must use the location parameter, not resourceGroup().location (except when used as a default value in the main Template)
 ```
 
-   Refer https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/test-toolkit
+Refer https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/test-toolkit
 
-2. Pre-handover Task - Prefer part of automated pipeline -> Test Git Repo Template Deployment using Template for all existing images, application gateway settings and using a mixed set of database options. That is, make sure the major options available in the template are tested.
-3. Manual Preview Task -> Test Preview `Template` Deployment using Template `in one USA region`
-4. Manual Production Task -> Test Published `Template` Deployment using Template `in one USA region`
+### Cost for Microsoft Hosted Agents
 
-~~**Note:** #3 and #4 are a copy of the tests used in the Image Pipeline~~ `They are similar, but not exactly the same`
-
-`**Note:** Once the Solution Template has been published`
-
-# Cost for Microsoft Hosted Agents
-The prices increase 40$ for Microsoft and 15$ for each self-hosted agents.
+The prices increase 40$ for Microsoft Agent and 15$ for each self-hosted agents.
 
 ![Microsoft Hosted Agents Pricing](https://i.imgur.com/qqkznVO.png)
 
-**Reference:**
 https://azure.microsoft.com/en-us/pricing/details/devops/azure-devops-services/
 
 # Future Prospect
+
 1. `Submitting image & template to Azure Marketplace programmatically, using the Pipelines, for both Preview and Publish steps.`
