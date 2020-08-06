@@ -1,36 +1,11 @@
-The below scripts verifies the validation policy using the ARM TTK
-1. Download TTK and expand files
-2. Run Best Practice tests
+**In the `lansa/azure-quickstart-templates` repo.**
 
+To install and/or update the ARM Test Toolkit (TTK) run the script `.\test\Update-ttk.ps1` with the current directory set to `.\test`.
+
+To validate any template in the repo change to the directory where the template is located and run `.\test\validate-template.ps1`
+
+For example:
 ```
-# Define Variables
-$(SourceDirectory) = 'D:\LansaCloud\azure-quickstart-templates\'
-$(ttk.folder) = $(SourceDirectory)\test_ttk
-$(ttk.asset.filename) = 'AzTemplateToolKit.zip'
-
-# Download TTK & Expand Files
-New-Item -Path $(ttk.folder) -ItemType Directory -verbose
-Invoke-WebRequest -Uri "https://github.com/Azure/azure-quickstart-templates/releases/download/marketplace/AzTemplateToolKit.zip" -OutFile "$(ttk.folder)\$(ttk.asset.filename)" -verbose
-
-# Expand the TTK files
-Get-ChildItem "$(ttk.folder)" -Recurse
-Write-Host "Expanding files..."
-Expand-Archive -Path "$(ttk.folder)\*.zip" -DestinationPath "$(ttk.folder)" -Verbose
-Write-Host "Expanded files found:"
-Get-ChildItem "$(ttk.folder)" -Recurse
-
-# set this to a folder in the repo that contains the template
-$fullpath = "$SourceDirectory\lansa-vmss-windows-autoscale-sql-database"
-
-# Run Best Practice Tests
-Import-Module $(ttk.folder)/arm-ttk/arm-ttk.psd1 -Verbose
-$testOutput = @(Test-AzTemplate -TemplatePath "$(sample.folder)")
-
-$testOutput 
-
-if ($testOutput | ? {$_.Errors }) {
-   exit 1 
-} else {
-   exit 0
-} 
+cd ..\lansa-vmss-windows-autoscale-sql-database
+.\test\validate-template.ps1
 ```
