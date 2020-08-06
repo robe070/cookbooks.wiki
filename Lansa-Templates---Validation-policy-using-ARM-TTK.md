@@ -20,7 +20,7 @@ Write-Host "Expanded files found:"
 Get-ChildItem "$(ttk.folder)" -Recurse
 
 # set this to a folder in the repo that contains the template
-$fullpath = "$SourceDirectory\ARM\lansa-vmss-windows-autoscale-sql-database\Templates"
+$fullpath = "$SourceDirectory\lansa-vmss-windows-autoscale-sql-database"
 
 # Run Best Practice Tests
 Import-Module $(ttk.folder)/arm-ttk/arm-ttk.psd1 -Verbose
