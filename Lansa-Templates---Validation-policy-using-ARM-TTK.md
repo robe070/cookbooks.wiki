@@ -4,7 +4,7 @@ The below scripts verifies the validation policy using the ARM TTK
 
 ```
 # Define Variables
-$(SourceDirectory) = 'D:\LansaCloud\cookbooks\'
+$(SourceDirectory) = 'D:\LansaCloud\azure-quickstart-templates\'
 $(ttk.folder) = $(SourceDirectory)\test_ttk
 $(ttk.asset.filename) = 'AzTemplateToolKit.zip'
 
