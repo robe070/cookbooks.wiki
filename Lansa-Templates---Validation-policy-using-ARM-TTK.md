@@ -1,6 +1,6 @@
 **In the `lansa/azure-quickstart-templates` repo.**
 
-To install and/or update the ARM Test Toolkit (TTK) run the script `.\test\Update-ttk.ps1` with the current directory set to `.\test`.
+To install and/or update the ARM Test Toolkit (TTK) run the script `.\test\Update-ttk.ps1`.
 
 To validate any template in the repo change to the directory where the template is located and run `.\test\validate-template.ps1`
 
