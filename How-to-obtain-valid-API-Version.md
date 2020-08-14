@@ -1,5 +1,6 @@
 > `PS C:\WINDOWS\system32> ((Get-AzResourceProvider -ProviderNamespace Microsoft.Network).ResourceTypes | Where-OBject ResourceTypeName -eq publicIPAddresses).apiversions`
-> 2019-12-01
+
+> `2019-12-01`
 
 This is the first problem, the Provider of the resource is `Microsoft.Sql`. And the type is `servers`
 
