@@ -1,2 +1,0 @@
-1. Before for integration testing of the image or template, merge feature branch to debug/paas 
-2. When image or template is handed over to the Architect for submission to Azure Marketplace merge debug/paas branch to support branch.
