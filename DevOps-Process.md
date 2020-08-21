@@ -10,6 +10,6 @@ Discuss with Varun
 4. tag support/scalable with AMP SKU ID of latest image build right now that is `w19d-15-0-1`
 
 ### Template Pipeline
-1. The Template pipeline is automatically run on a pull request or push to the `feature/azure-images` branch. 
+1. The Template pipeline is automatically run on a pull request or push to the `feature/*` branch. 
 2. When going live with the template merge `feature/*` to `support/scalable` branch.
 3. tag support/scalable with AMP SKU ID of Solution Template version.
