@@ -1,5 +1,3 @@
-Discuss with Varun
-
 ## Azure
 
 ### Image Pipeline
