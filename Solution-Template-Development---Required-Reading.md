@@ -2,7 +2,7 @@ Refer PRD section 14 Phase 2 Guidance
 
 This is a new process for LANSA so direct guidance on how to develop a Solution Template is not possible. Nonetheless, essentially a Solution Template is an Azure Quickstart Template with added features. 
 
-So you will need to either already be an expert in Azure Quickstart Templates and Solution Templates or you will need to educate yourselves and raise your skill level to that of an expert. Liaising with the Architect and frequently pushing changes, at least weekly, to the git repo are essential to ensure that Phase 2 continues along the intended track.
+So you will need to either already be an expert in Azure Quickstart Templates and Solution Templates or you will need to educate yourselves and raise your skill level to that of an expert. Liaising with the Architect and frequently pushing changes, at least weekly, to the git repo is essential to ensure that Phase 2 continues along the intended track.
 
 There will be a daily meeting with the architect until it needs to change.
 
@@ -32,8 +32,11 @@ Azure CLI | https://docs.microsoft.com/en-us/cli/azure/?view=azure-cli-latest
 Visual Studio Code Extension | https://marketplace.visualstudio.com/items?itemName=msazurermtools.azurerm-vscode-tools
 
 ### Using the Portal UI Editor
-1. Start the [Azure Resource Visualizer](http://old.armviz.io/#/)
+1. Start the [SandBox Blade](https://portal.azure.com/?feature.customPortal=false#blade/Microsoft_Azure_CreateUIDef/SandboxBlade)
+
+    **Note:** Additionally we can use the [Azure Resource Visualizer](http://old.armviz.io/#/) with limited features
+
 2. Choose the Portal UI Editor
 2. Paste your creatUIDefinition.json contents into the editor
 3. Click Preview which will take you to the Azure Portal in Development Mode. Note that the blades are not displayed exactly the same as when used with a template. The row of tabs at the top is missing; the button at the bottom is always OK. 
-4. To obtain the json to use in a parameter file, when you get to the Summary blade, press F12 (Chrome) and then go to the console to copy the json.
+4. To obtain the JSON to use in a parameter file, when you get to the Summary blade, press F12 (Chrome) and then go to the console to copy the JSON.
