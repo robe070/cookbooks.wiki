@@ -1,8 +1,8 @@
 ## Azure
 
 ### Image Pipeline
-1. The Image pipeline is always manually run. There are no automated triggers. 
-2. The pipeline is generally run off the `debug/paas` branch, to produce a new set of images. Whilst developing enhancements to the pipeline, the feature branch may be used as it has been - `feature/azure-images`.
+1. The Image CI is automatically run on a pull request to the `debug/paas` branch. 
+2. The Image Build pipeline is generally run off the `debug/paas` branch, to produce a new set of images. Whilst developing enhancements to the pipeline, the feature branch may be used as it has been - `feature/azure-images`.
 2. When images are handed over to the Architect for submission to Azure Marketplace, merge `debug/paas` branch to `patch/paas`. (If a feature branch was used to build the images, first merge the feature branch to `debug/paas`)
 3. When going live with the images, merge `patch/paas` to `support/scalable` branch.
 4. tag support/scalable with AMP SKU ID (Plan)/Version of latest image build. Right now that is `w19d-15-0-1`
