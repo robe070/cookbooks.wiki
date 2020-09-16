@@ -1,4 +1,3 @@
-# Preparing your AWS CloudFormation template
 To build your AWS CloudFormation templates, you must meet the template prerequisites and provide the required input and security parameters. When submitting your AWS CloudFormation template, use the guidelines in the following sections.
 ## Template prerequisites
 * Verify that the template is launched successfully through the AWS CloudFormation console in all Regions enabled for your product. You can use this tool to test your templates: https://github.com/aws-quickstart/taskcat.
