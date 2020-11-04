@@ -2,6 +2,8 @@
 
 ## Azure Template Development Pages
 [Azure Templates Validation policy using ARM TTK](https://github.com/robe070/cookbooks/wiki/Azure-Templates---Validation-policy-using-ARM-TTK)
+
 [Test Azure Template user Interface](https://github.com/robe070/cookbooks/wiki/Test-Azure-Template-user-Interface)
+
 [Launching an Azure template for unit testing](https://github.com/robe070/cookbooks/wiki/Launching-an-Azure-template-for-Unit-Testing)
 
