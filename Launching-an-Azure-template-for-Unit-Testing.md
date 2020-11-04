@@ -3,3 +3,8 @@ One way to test the Azure templates is to create a PR. The problem with this is 
 When making major changes to the template, it is better to launch the template manually and leave it running so that for 2nd and subsequent occasions the re-deployment is much quicker.
 
 The Powershell script `robe070\cookbooks\scripts\Deploy-AzureResourceGroup.ps1` is used to create the template and to re-deploy it. Running the script a second time will create all resources that have not yet been created. Sometimes this means that a resource needs to be deleted manually, like a VM in a ScaleSet, so that the resource is re-created.
+
+```
+cd scripts
+.\Deploy-AzureResourceGroup.ps1 'Australia East' 'script' -TemplateParameterFile '.\test.parameters.json'
+```
