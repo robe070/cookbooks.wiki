@@ -8,3 +8,6 @@ The Powershell script `robe070\cookbooks\scripts\Deploy-AzureResourceGroup.ps1` 
 cd scripts
 .\Deploy-AzureResourceGroup.ps1 'Australia East' 'script' -TemplateParameterFile '.\test.parameters.json'
 ```
+
+But first you need to create a database to speed up the launch of the template. See [database setup note](https://www.evernote.com/l/AA2yqmzpa_lMe4apelBemQccuTB7lOa8E7o/).
+
