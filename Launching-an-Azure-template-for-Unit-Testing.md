@@ -17,6 +17,29 @@ cd scripts
 .\Deploy-AzureResourceGroup.ps1 'Australia East' '[your new resource group name]' -TemplateParameterFile '.\test.parameters.json'
 ```
 
-To re-deploy the template just run step (3) again.
+The template will take about 40 minutes to deploy the first time.
+
+When the deployment is complete it will display a list of outputs like this:
+```
+OutputsString           :
+                          Name             Type                       Value
+                          ===============  =========================  ==========
+                          dbServerName     String                     testsrv-dp.database.windows.net
+                          dbName           String                     test-rg
+                          lbFqdn           String                     https://agscript.australiaeast.cloudapp.azure.com
+                          dbrdpAddress     String                     dbscript.australiaeast.cloudapp.azure.com:50000
+                          rdpAddress       String                     script.australiaeast.cloudapp.azure.com:50000
+                          offerId          String                     lansa-scalable-license
+                          scalesetName     String                     dbscriptm
+                          skuId            String                     w19d-15-0
+```
+
+use the lbFqdn output as the base url instead of localhost for the following tests:
+1. http://localhost/80/cgi-bin/probe returns 200 - SYSTEM READY
+2. http://localhost/cgi-bin/lansaweb?about returns 200
+3. http://localhost/cgi-bin/lansaweb?wam=DEPTABWA&webrtn=BuildFirst&ml=LANSA:XHTML&part=DEX&lang=ENG returns 200
+4. http://localhost/cgi-bin/lansaweb?wam=JSMLICE&webrtn=weblic&ml=LANSA:XHTML&part=DEX&lang=ENG returns 200. (500 indicates an Integrator license error)
+
+To re-deploy the template just run the script again.
 
 ps Do not check your change in for test.parameters.json. If your task requires a parameter file to be checked in, create a new one appropriately named.
