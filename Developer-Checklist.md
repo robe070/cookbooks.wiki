@@ -25,7 +25,7 @@ Param(
         }
 ```
 8. Attach the output for review, which may involve running a script or the final output after running the script.
-6. Add CCS Commit Id in the commits
+6. Prefix every git commit comment with the CCS Id (163279)
 7. Specify Version Number in Modules whenever adding a module
 
 #### [Checklist] Pester 
