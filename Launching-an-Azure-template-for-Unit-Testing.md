@@ -18,3 +18,5 @@ cd scripts
 ```
 
 To re-deploy the template just run step (3) again.
+
+ps Do not check your change in for test.parameters.json. If your task requires a parameter file to be checked in, create a new one appropriately named.
