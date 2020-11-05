@@ -1,14 +1,14 @@
 ## Azure
 
 ### AWS & Azure Image Pipelines
-Yes, two pipelines are run off the same repo. The two pipelines share a lot of code so its important to test both when changes for one are committed.
-
 Repo: robe070/cookbooks
+
+Yes, two pipelines are run off the same repo. The two pipelines share a lot of code so its important to test both pipelines when changes intended for one are committed.
 1. The Image CI is automatically run on a pull request to the `debug/paas` branch. 
 2. The Image Build pipeline is generally run off the `debug/paas` branch, to produce a new set of images. Whilst developing enhancements to the pipeline, the feature branch may be used as it has been - `feature/azure-images`.
 2. When images are handed over to the Architect for submission to Azure Marketplace, merge `debug/paas` branch to `patch/paas`. (If a feature branch was used to build the images, first merge the feature branch to `debug/paas`)
 3. When going live with the images, merge `patch/paas` to `support/scalable` branch.
-4. tag support/scalable with AMP SKU ID (Plan)/Version of latest image build. Right now that is `w19d-15-0-1`
+4. **_Either_** tag support/scalable with AMP SKU ID (Plan)/Version of latest image build. Right now that is `w19d-15-0-1`, **_and/or_** tag support/scalable with [a reference to the AWS MP image version] of latest image build.
 
 ### Azure Template Pipeline
 Repo: lansa/azure-quickstart-templates
