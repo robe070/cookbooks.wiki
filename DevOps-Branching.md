@@ -1,6 +1,8 @@
 ## Azure
 
-### Image Pipeline
+### AWS & Azure Image Pipelines
+Yes, two pipelines are run off the same repo. The two pipelines share a lot of code so its important to test both when changes for one are committed.
+
 Repo: robe070/cookbooks
 1. The Image CI is automatically run on a pull request to the `debug/paas` branch. 
 2. The Image Build pipeline is generally run off the `debug/paas` branch, to produce a new set of images. Whilst developing enhancements to the pipeline, the feature branch may be used as it has been - `feature/azure-images`.
