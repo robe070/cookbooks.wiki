@@ -35,7 +35,7 @@ OutputsString           :
 ```
 
 use the lbFqdn output as the base url instead of localhost for the following tests:
-1. http://localhost/80/cgi-bin/probe returns 200 - SYSTEM READY
+1. http://localhost/cgi-bin/probe returns 200 - SYSTEM READY
 2. http://localhost/cgi-bin/lansaweb?about returns 200
 3. http://localhost/cgi-bin/lansaweb?wam=DEPTABWA&webrtn=BuildFirst&ml=LANSA:XHTML&part=DEX&lang=ENG returns 200
 4. http://localhost/cgi-bin/lansaweb?wam=JSMLICE&webrtn=weblic&ml=LANSA:XHTML&part=DEX&lang=ENG returns 200. (500 indicates an Integrator license error)
