@@ -1,4 +1,4 @@
-The AWS pipelines are fundamentally different to the Azure pipleines because the AWS publishing process is a single process that includes both teh images and the templates. For Azure MP they are separate.
+The AWS pipelines are fundamentally different to the Azure pipelines because the AWS publishing process is a single process that includes both the images and the templates. For Azure MP they are separate.
 
 ## AWS Image CD Pipeline 
 1. Takes the master template in the `support/scalable` branch and updates the `ap-southeast-2`  entries in the 2 mapping tables with the AMI ids from the Image CI artifacts. New task `Update AUS AMI Mapping` task added to `S3 template upload` job.
