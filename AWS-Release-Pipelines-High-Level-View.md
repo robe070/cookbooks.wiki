@@ -22,7 +22,9 @@ Test all the `us-east-1` images. `US IMG Test*` jobs (new - just copies of the `
 Commits the master template changes to the `aws-templates` git repo in `support/scalable` branch and pushes changes to GitHub. New job `Commit US AMI Changes` that has all the `US IMG Test*` jobs as prereqs (These changes now become the default images for all template tests in `us-east-1`)
 10. **Merge changes into Marketplace branch**: 
 Merge `support/scalable` branch into `support/scalable_marketplace` branch and push to GitHub
-11. Optional, if interfacing to AWS MP, submit US AMIs to AWS Marketplace
+11. **Marketplace**: 
+Either manually or programatically submit US AMIs to AWS MP.
+Manually update a copy of the Product Load Form (today's date in the name) with the US AMIs.
 
 Note there is no Preview step any longer. That step is only in the Template CD pipeline
 
