@@ -24,14 +24,14 @@ Uploads all the templates to the isolated S3 folder. Copy of `S3 Upload: Lansa` 
 8. **US IMG Tests**: 
 Test all the `us-east-1` images. `US IMG Test*` jobs (new - just copies of the `ap-southeast-2` tests, using a different region)
 9. **Commit US template changes**: 
-Commits the master template changes to the `aws-templates` git repo in `support/scalable` branch and pushes changes to GitHub. New job `Commit US AMI Changes` that has all the `US IMG Test*` jobs as prereqs (These changes now become the default images for all template tests in `us-east-1`)
+Manual step. Commits the master template changes to the `aws-templates` git repo in `support/scalable` branch and pushes changes to GitHub. New job `Commit US AMI Changes` that has all the `US IMG Test*` jobs as prereqs (These changes now become the default images for all template tests in `us-east-1`)
 10. **Merge changes into Marketplace branch**: 
-Merge `support/scalable` branch into `support/scalable_marketplace` branch and push to GitHub
+Manual step. Merge `support/scalable` branch into `support/scalable_marketplace` branch and push to GitHub
 11. **Marketplace**: 
 Either manually or programatically submit US AMIs to AWS MP.
 Manually update a copy of the Product Load Form (today's date in the name) with the US AMIs.
 12. **S3 Upload template**: 
-Manual step - If this update to the AWS Marketplace listing is just to update the images, use the Template CD pipeline to upload the template to S3. This is done by setting all steps to manual when releasing. Nothing will automatically deploy. Now go to the `S3 support/scalable` step and deploy that and continue with the remaining steps as normal
+Manual step - If this update to the AWS Marketplace listing is just to update the images, use the Template CD pipeline to upload the template to S3. This is done by setting all steps to manual when releasing. Nothing will automatically deploy. Now go to the `S3 support/scalable` step and deploy that and continue with the remaining steps as normal.
 
 Note there is no Preview step any longer. That step is only in the Template CD pipeline
 
@@ -45,7 +45,21 @@ Note there is no Preview step any longer. That step is only in the Template CD p
 Manual step. Merge robe070/cookbooks repo debug/paas to patch/paas
 2. **S3 patch/paas**:
 Upload the support/scalable branch to S3 patch/paas sub folder. This version of the templates is using the git branch template parameter to locate the nested templates.
+3. **Shoe Size & VPC Tests**: 
+Test all the variants of the templates
+4. **Merge to Marketplace**
+Manual Step. Merge `support/scalable` into `support/scalable_marketplace`
+5. **S3 support/scalable**: 
+Pull `support/scalable_marketplace` branch to update the Azure DevOps Agent with the manually merged commits.
+Then upload this branch's template to S3 support/scalable.  **(Note that the current Template URL for nested templates used the support/scalable/marketplace folder so that needs to be changed)**
+6. **US Tests**: 
+7. **Submit to AWS & Wait for Preview**: 
+Manual Step: Upload Product Load Form to AWS Marketplace. This should have been updated with AMI IDs in the Image CD pipeline. Check that this has occurred. Wait for response from AWS Marketplace. Enter AWS Marketplace URL somewhere (see next step)?
+8. **Marketplace URL Tests**: 
+Use the URL provided by AWS Marketplace to execute template Shoe Size tests in various Regions around the world. This requires data entry on the fly. Can this be done? Maybe need to start a new pipeline at this point?
+9. **Wait for Live**: 
+Manual step. Go live with the listing.
+Wait for the listing to be live.
+10. **Run live tests**: 
+Use the URL provided by AWS Marketplace to execute template Shoe Size tests in various Regions around the world. This requires data entry on the fly. Can this be done? Maybe need to start a new pipeline at this point?
 
-* Manual step to merge `support/scalable` into `support/scalable_marketplace`
-* Next step must first pull that artifact to update the Agent with the merged commits.
-* Then the templates are uploaded to S3 support/scalable, and template tests are run on that.
