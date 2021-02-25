@@ -9,6 +9,7 @@ Uploads all the templates to the isolated S3 folder. `S3 Upload: Lansa` task in 
 Test all the `ap-southeast-2` images. `AUS IMG Test*` jobs (already done) (Note name change to be done)
 4. Copy AMIs to US.
 Copies the AMIs to `us-east-1` ready for publishing. `Publish *` jobs (already done)
+(Optional, if interfacing to AWS MP, submit US AMIs to AWS Marketplace)
 5. Commit AUS template changes.
 Commits the master template changes to the `aws-templates` git repo in `support/scalable` branch and pushes changes to GitHub. New job `Commit AMI Changes` that has all the `Publish *` jobs as prereqs (These changes now become the default images for all template tests in `ap-southeast-2`)
 (Note the preview jobs are deleted)
@@ -20,7 +21,10 @@ Uploads all the templates to the isolated S3 folder. Copy of `S3 Upload: Lansa` 
 Test all the `us-east-1` images. `US IMG Test*` jobs (new - just copies of the `ap-southeast-2` tests, using a different region)
 9. Commit US template changes.
 Commits the master template changes to the `aws-templates` git repo in `support/scalable` branch and pushes changes to GitHub. New job `Commit US AMI Changes` that has all the `US IMG Test*` jobs as prereqs (These changes now become the default images for all template tests in `us-east-1`)
+10. Merge changes into Marketplace branch
+Merge `support/scalable` branch into `support/scalable_marketplace` branch and push to GitHub
 
 Note there is no Preview step any longer. That step is only in the Template CD pipeline
 
-
+## AWS Template CD Pipeline
+1. 
