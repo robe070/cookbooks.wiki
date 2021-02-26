@@ -63,3 +63,14 @@ Wait for the listing to be live.
 10. **Run live tests**: 
 Use the URL provided by AWS Marketplace to execute template Shoe Size tests in various Regions around the world. This requires data entry on the fly. Can this be done? Maybe need to start a new pipeline at this point?
 
+
+### Inputting a Template URL
+1. Outside of pipeline, save the Template Base URL into a file in S3. In task, read S3 file. Then use Write-Host "##vso[task.setvariable variable=testvar;]testvalue" to change a pipeline variable's value.
+2. Start a new pipeline and we could update the variable when you queue the release pipeline.
+
+### Committing Template Changes
+There is documentation [here](https://docs.microsoft.com/en-us/azure/devops/pipelines/scripts/git-commands?view=azure-devops&tabs=classic).
+
+That documentation describes a Build Option called "Allow scripts to access OAuth token". I could not find it. Maybe its no longer required. Maybe just setting the project repository permissions is sufficient?
+
+And maybe we need to resort to using a PAT: [Pushing to git](https://stackoverflow.com/questions/55762417/how-to-push-build-artifacts-to-git-repository-using-powershell-script-during-azu/55762841#55762841). Must ensure that the PAT is in a secret variable and that its not logged.
