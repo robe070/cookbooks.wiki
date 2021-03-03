@@ -4,6 +4,10 @@ The AWS Image and AWS Template CD pipelines are therefore logically one pipeline
 
 The AWS Template CD pipeline then validates the templates using the AMI Ids inserted into the master template by the AWS Image CD pipeline. Firstly it runs the tests in the region `ap-southeast-2` to ensure the templates pass the tests using the `TemplateUrl` parameter in its algorithmic form, thus validating usage of the templates by developers. Then a single test is run in `us-east-1` to ensure the templates pass the tests using the `TemplateUrl` parameter in its literal form. This literal form is a requirement of the AWS publishing process.
 
+Once the listing has been accepted by AWS Marketplace and its now in preview the focus shifts to validating the changes made to the templates by AWS Marketplace. AWS make 2 changes. The first is to change the AMI Ids in every supported region for every image version we publish. The second is to validate that the TemplateUrl parameter has been changed correctly. Given the algorithmic nature of the changes made by AWS Marketplace for the AMI Ids, it seems reasonable to limit the tests so that each Image version (6 of) is used once in a test, that each shoe size is used just once in a test, and that each of those tests is performed in a different region. Thus there are 6 tests in total. The regions chosen are presumed to be the most important for LANSA customers: US East (N. Virginia), US West (N. California), US West (Oregon), Asia Pacific (Tokyo), 
+
+The complete list of regions may be found here under Regional Endpoints: https://docs.aws.amazon.com/general/latest/gr/rande.html
+
 ## AWS Image CD Pipeline 
 ### Inputs
 1. Image CI Artifacts
