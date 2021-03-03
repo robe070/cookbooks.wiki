@@ -76,7 +76,7 @@ Use the URL provided by AWS Marketplace to execute template Shoe Size tests in v
 
 
 ### Inputting a Template URL
-1. Outside of pipeline, save the Template Base URL into a file in S3. In a task, read this S3 file. Then use Write-Host "##vso[task.setvariable variable=TemplateBaseUrl;]testvalue" to change a pipeline variable's value. This is the preferred method.
+1. Outside of pipeline, save the Template Base URL into a file in S3. In a task, read this S3 file. Then use `Write-Host ##vso[task.setvariable variable=TemplateBaseUrl;]testvalue` to change a pipeline variable's value. `TemplateBaseUrl` is a global variable. This is the preferred method.
 2. Start a new pipeline and we could update the variable when you queue the release pipeline.
 
 ### Committing Template Changes
