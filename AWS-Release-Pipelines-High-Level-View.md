@@ -1,4 +1,8 @@
-The AWS pipelines are fundamentally different to the Azure pipelines because the AWS publishing process is a single process that includes both the images and the templates. For Azure MP they are separate.
+The AWS pipelines are fundamentally different to the Azure pipelines because the AWS publishing process is a single process that includes both the images and the templates. For Azure MP they are separate. 
+
+The AWS Image and AWS Template CD pipelines are therefore logically one pipeline. The AWS Image CD pipeline is required to modify the template to include the latest AMI Ids. It does this in two steps. Firstly the Image CI artifact AMI Ids are inserted for the region `ap-southeast-2`. This is tested and then committed to the `lansa/aws-templates` git repo `support/scalable` branch. Then the Image CI artifacts are copied to the region required for publishing - `us-east-1`. And these new AMI Ids are inserted in the template for the region `us-east-1`. This is then tested and then committed to the `lansa/aws-templates` git repo `support/scalable` branch. So you can see that the Image CD pipeline is intrinsically linked to the template. Further to that, if only the images are being updated, and there are no changes to the template apart from the mandatory changes made by the Image CD pipeline, a shortened version of the Template CD pipeline may be run. By the end of this pipeline, every AMI Id has been tested not only in and of itself, but that the template is referring to the correct AMI Id for both `ap-southeast-2` and `us-east-1`.
+
+The AWS Template CD pipeline then validates the templates using the AMI Ids inserted into the master template by the AWS Image CD pipeline. Firstly it runs the tests in the region `ap-southeast-2` to ensure the templates pass the tests using the `TemplateUrl` parameter in its algorithmic form, thus validating usage of the templates by developers. Then a single test is run in `us-east-1` to ensure the templates pass the tests using the `TemplateUrl` parameter in its literal form. This literal form is a requirement of the AWS publishing process.
 
 ## AWS Image CD Pipeline 
 ### Inputs
@@ -51,19 +55,20 @@ Merge `support/scalable` into `support/scalable_marketplace`
 5. **S3 support/scalable**: 
 Use `support/scalable_marketplace` resource to upload this branch's template to S3 support/scalable.  **(Note that the current Template URL for nested templates used the support/scalable/marketplace folder so that needs to be changed)**
 6. **US Tests**: 
+Test the Small Size template only using the templates in S3 support/scalable. This validates that the template URLs are correct for publication.
 7. **Submit to AWS & Wait for Preview**: 
-Manual Step: Upload Product Load Form to AWS Marketplace. This should have been updated with AMI IDs in the Image CD pipeline. Check that this has occurred. Wait for response from AWS Marketplace. Enter AWS Marketplace URL somewhere (see next step)?
+Manual Step: Upload Product Load Form to AWS Marketplace. This should have been updated with AMI IDs in the Image CD pipeline. Check that this has occurred. Wait for response from AWS Marketplace. Enter AWS Marketplace URL somewhere (see *Inputting a Template URL* section below)?
 8. **Marketplace URL Tests**: 
-Use the URL provided by AWS Marketplace to execute template Shoe Size tests in various Regions around the world. This requires data entry on the fly. Can this be done? Maybe need to start a new pipeline at this point? See *Inputting a Template URL* section below.
+Use the URL provided by AWS Marketplace to execute template Shoe Size tests in various Regions around the world. This requires data entry on the fly. See *Inputting a Template URL* section below.
 9. **Wait for Live**: 
 Manual step. Go live with the listing.
 Wait for the listing to be live.
 10. **Run live tests**: 
-Use the URL provided by AWS Marketplace to execute template Shoe Size tests in various Regions around the world. This requires data entry on the fly. Can this be done? Maybe need to start a new pipeline at this point? See *Inputting a Template URL* section below.
+Use the URL provided by AWS Marketplace to execute template Shoe Size tests in various Regions around the world. This requires data entry on the fly. See *Inputting a Template URL* section below.
 
 
 ### Inputting a Template URL
-1. Outside of pipeline, save the Template Base URL into a file in S3. In task, read S3 file. Then use Write-Host "##vso[task.setvariable variable=testvar;]testvalue" to change a pipeline variable's value.
+1. Outside of pipeline, save the Template Base URL into a file in S3. In a task, read this S3 file. Then use Write-Host "##vso[task.setvariable variable=TemplateBaseUrl;]testvalue" to change a pipeline variable's value. This is the preferred method.
 2. Start a new pipeline and we could update the variable when you queue the release pipeline.
 
 ### Committing Template Changes
