@@ -23,7 +23,7 @@ Takes the master template in the `support/scalable` branch and updates the `ap-s
 2. **S3 Upload**:
 Uploads all the templates to the isolated S3 folder. `S3 Upload: Lansa` task in `S3 template upload` job (already done)
 3. **AUS IMG Tests**: 
-Test all the `ap-southeast-2` images. `AUS IMG Test*` jobs (already done) (Note name change to be done)
+Test all the `ap-southeast-2` images. `AUS IMG Test*` jobs (already done)
 4. **Copy AMIs to US**: 
 Copies the AMIs to `us-east-1` ready for publishing. `Publish *` jobs (already done)
 5. **Commit AUS template changes**: 
