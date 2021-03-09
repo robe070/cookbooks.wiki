@@ -12,6 +12,8 @@ For Live: US East (Ohio), Asia Pacific (Sydney), Canada (Central), Europe (Frank
 
 The complete list of regions may be found here under Regional Endpoints: https://docs.aws.amazon.com/general/latest/gr/rande.html and a current region list is also saved here in case the previous link breaks: https://github.com/robe070/cookbooks/issues/118. And the tables can be used to map to the Region Code.
 
+**Note: All tests should be in their own Stage. 1 job per stage creating 1 CF stack and testing it**
+
 ## AWS Image CD Pipeline 
 ### Inputs
 1. Image CI Artifacts
@@ -60,7 +62,7 @@ Upload the support/scalable branch to S3 patch/paas sub folder. This version of 
 Test all the variants of the templates
 4. **Merge to Marketplace**
 Merge `support/scalable` into `support/scalable_marketplace`
-All shoe size tests and VPC tests are prequisites.
+All shoe size tests and VPC tests are prerequisites.
 5. **S3 support/scalable**: 
 Use `support/scalable_marketplace` resource to upload this branch's template to S3 support/scalable.  **(Note that the current Template URL for nested templates uses the support/scalable/marketplace folder so that needs to be changed)**
 6. **Validate Template URL**: 
