@@ -42,7 +42,7 @@ Merge `support/scalable` branch into `support/scalable_marketplace` branch and p
 Manual step. Submit US AMIs to AWS MP.
 Manually update a copy of the Product Load Form (today's date in the name) with the US AMIs.
 12. **S3 Upload template**: 
-Manual step - If this update to the AWS Marketplace listing is just to update the images, use the Template CD pipeline to upload the template to S3. This is done by setting all steps to manual when releasing. Nothing will automatically deploy. Now go to the `S3 support/scalable` step and deploy that and continue with the remaining steps as normal.
+This is a step that is not in the Image Release pipeline. This step is to execute part of the Template Release pipeline. If this update to the AWS Marketplace listing is just to update the images, use the Template CD pipeline to upload the template to S3. This is done by setting all steps to manual when releasing. Nothing will automatically deploy. Now go to the `S3 support/scalable` step and deploy that and continue with the remaining steps as normal.
 
 Note there is no Preview step any longer. That step is only in the Template CD pipeline
 
@@ -60,8 +60,9 @@ Upload the support/scalable branch to S3 patch/paas sub folder. This version of 
 Test all the variants of the templates
 4. **Merge to Marketplace**
 Merge `support/scalable` into `support/scalable_marketplace`
+All shoe size tests and VPC tests are prequisites.
 5. **S3 support/scalable**: 
-Use `support/scalable_marketplace` resource to upload this branch's template to S3 support/scalable.  **(Note that the current Template URL for nested templates used the support/scalable/marketplace folder so that needs to be changed)**
+Use `support/scalable_marketplace` resource to upload this branch's template to S3 support/scalable.  **(Note that the current Template URL for nested templates uses the support/scalable/marketplace folder so that needs to be changed)**
 6. **US Tests**: 
 Test the Small Size template only using the templates in S3 support/scalable. This validates that the template URLs are correct for publication.
 7. **Submit to AWS & Wait for Preview**: 
