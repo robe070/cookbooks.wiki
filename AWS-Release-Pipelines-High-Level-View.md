@@ -59,7 +59,7 @@ Manual step. Merge robe070/cookbooks repo debug/paas to patch/paas
 2. **S3 patch/paas**:
 Upload the support/scalable branch to S3 patch/paas sub folder. This version of the templates is using the git branch template parameter to locate the nested templates.
 3. **Shoe Size & VPC Tests**: 
-Test all the variants of the templates
+Test all the variants of the templates using the templates in S3 patch/paas
 4. **Merge to Marketplace**
 Merge `support/scalable` into `support/scalable_marketplace`
 All shoe size tests and VPC tests are prerequisites.
