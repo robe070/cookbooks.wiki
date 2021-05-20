@@ -13,4 +13,5 @@
 
 ## AWS Pipeline Pages
 1. [AWS Release Pipelines High Level View](https://github.com/robe070/cookbooks/wiki/AWS-Release-Pipelines-High-Level-View)
+2. [AWS Marketplace Requirements](https://github.com/robe070/cookbooks/wiki/AWS-Marketplace-Requirements)
 
