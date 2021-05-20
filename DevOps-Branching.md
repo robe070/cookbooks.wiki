@@ -1,5 +1,3 @@
-## Azure
-
 ### AWS & Azure Image Pipelines
 Repo: robe070/cookbooks
 
