@@ -13,6 +13,7 @@ For Live: US East (Ohio), Asia Pacific (Sydney), Canada (Central), Europe (Frank
 The complete list of regions may be found here under Regional Endpoints: https://docs.aws.amazon.com/general/latest/gr/rande.html and a current region list is also saved here in case the previous link breaks: https://github.com/robe070/cookbooks/issues/118. And the tables can be used to map to the Region Code.
 
 **Note: All tests should be in their own Stage. 1 job per stage creating 1 CF stack and testing it**
+**Note: All tests must be run in the Alternate AWS account
 
 ## AWS Image CD Pipeline 
 ### Inputs
