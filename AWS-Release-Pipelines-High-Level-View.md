@@ -14,7 +14,7 @@ The complete list of regions may be found here under Regional Endpoints: https:/
 
 **Note: All tests should be in their own Stage. 1 job per stage creating 1 CF stack and testing it**
 
-**Note: All Preview and Live tests must be run in the Alternate AWS account to prove that a customer can access them**
+**Note: All Preview (Stage 8) and Live (Stage 10) tests must be run in the Alternate AWS account to prove that a customer can access them**
 
 ## AWS Image CD Pipeline 
 ### Inputs
