@@ -22,27 +22,27 @@ The complete list of regions may be found here under Regional Endpoints: https:/
 2. `lansa/aws-templates` git repo `support/scalable` branch
 
 ### Stages
-1. **Update AUS AMIs**: 
+1. **Update AUS AMIs**: [Issue 119](https://github.com/robe070/cookbooks/issues/119)
 Takes the master template in the `support/scalable` branch and updates the `ap-southeast-2`  entries in the 2 mapping tables with the AMI ids from the Image CI artifacts. New task `Update AUS AMI Mapping` task added to `S3 template upload` job.
 2. **S3 Upload**:
 Uploads all the templates to the isolated S3 folder. `S3 Upload: Lansa` task in `S3 template upload` job (already done)
 3. **AUS IMG Tests**: 
 Test all the `ap-southeast-2` images. `AUS IMG Test*` jobs (already done)
-4. **Copy AMIs to US**: 
+4. **Copy AMIs to US**: [Issue 121](https://github.com/robe070/cookbooks/issues/121)
 Copies the AMIs to `us-east-1` ready for publishing. `Publish *` jobs (already done)
-5. **Commit AUS template changes**: 
+5. **Commit AUS template changes**: [Issue 116](https://github.com/robe070/cookbooks/issues/116), [Issue 120](https://github.com/robe070/cookbooks/issues/120)
 Commits the master template changes to the `aws-templates` git repo in `support/scalable` branch and pushes changes to GitHub. New job `Commit AMI Changes` that has all the `Publish *` jobs as prereqs (These changes now become the default images for all template tests in `ap-southeast-2`)
 (Note the preview jobs are deleted)
-6. **Update US AMIs**: 
+6. **Update US AMIs**: [Issue 121](https://github.com/robe070/cookbooks/issues/121)
 Takes the master template in the `support/scalable` branch and updates the `us-east-1`  entries in the 2 mapping tables with the AMI ids from the Image CI artifacts. New task `Update US AMI Mapping` task added to `S3 template upload` job.
 7. **S3 Upload**: 
 Uploads all the templates to the isolated S3 folder. Copy of `S3 Upload: Lansa` task in `S3 template upload` job. 
-8. **US IMG Tests**: 
+8. **US IMG Tests**: [Issue 122](https://github.com/robe070/cookbooks/issues/122)
 Test all the `us-east-1` images. `US IMG Test*` jobs (new - just copies of the `ap-southeast-2` tests, using a different region)
-9. **Commit US template changes**: 
+9. **Commit US template changes**: [Issue 123](https://github.com/robe070/cookbooks/issues/123)
 Commits the master template changes to the `aws-templates` git repo in `support/scalable` branch and pushes changes to GitHub. New job `Commit US AMI Changes` that has all the `US IMG Test*` jobs as prereqs (These changes now become the default images for all template tests in `us-east-1`).
 Merge `support/scalable` branch into `support/scalable_marketplace` branch and push to GitHub
-10. **Marketplace**: 
+10. **Marketplace**: [Issue 124](https://github.com/robe070/cookbooks/issues/124)
 Manual step. Submit US AMIs to AWS MP.
 Manually update a copy of the Product Load Form (today's date in the name) with the US AMIs.
 12. **S3 Upload template**: 
