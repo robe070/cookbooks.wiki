@@ -64,14 +64,14 @@ Manual step. Merge robe070/cookbooks repo debug/paas to patch/paas
 2. **S3 patch/paas**:
 Upload the support/scalable branch to S3 patch/paas sub folder. This version of the templates is using the git branch template parameter to locate the nested templates.
 3. **Shoe Size & VPC Tests**: [Issue 115](https://github.com/robe070/cookbooks/issues/115) [Issue 129](https://github.com/robe070/cookbooks/issues/129)
-Test all the variants of the templates using the templates in S3 patch/paas
+Test all the variants of the templates using the templates in S3 patch/paas in region ap-southeast-2.
 4. **Merge to Marketplace** [Issue 128](https://github.com/robe070/cookbooks/issues/128)
 Merge `support/scalable` into `support/scalable_marketplace`
 All shoe size tests and VPC tests are prerequisites.
 5. **S3 support/scalable**: [Issue 126](https://github.com/robe070/cookbooks/issues/126)
 Use `support/scalable_marketplace` resource to upload this branch's template to S3 support/scalable.  **(Note that the current Template URL for nested templates uses the support/scalable/marketplace folder so that needs to be changed)**
 6. **Validate Template URL**: [Issue 130](https://github.com/robe070/cookbooks/issues/130)
-Test the Small Size template only using the templates in S3 support/scalable. This validates that the template URLs are correct for publication.
+Test the Small Size template only using the templates in S3 support/scalable using region us-east-1. This validates that the template URLs are correct for publication.
 7. **Submit to AWS & Wait for Preview**: 
 Manual Step: Upload Product Load Form to AWS Marketplace. This should have been updated with AMI IDs in the Image CD pipeline. Check that this has occurred. Wait for response from AWS Marketplace. Enter AWS Marketplace URL somewhere (see *Inputting a Template URL* section below)?
 8. **Marketplace URL Tests**: [Issue 132](https://github.com/robe070/cookbooks/issues/132)
