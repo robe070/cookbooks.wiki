@@ -48,7 +48,7 @@ Manually update a copy of the Product Load Form (today's date in the name) with 
 
 So at the end of the Image pipeline, the template in `support/scalable` branch with AUS and US AMIs updated and they have been tested, but not what is in `support/scalable_marketplace` which has only been merged, which should only have the `TemplateUrl` differences.
 
-12. **S3 Upload template**: 
+11. **S3 Upload template**: 
 This is a step that is not in the Image Release pipeline. This step is to execute part of the Template Release pipeline. If this update to the AWS Marketplace listing is just to update the images, use the Template CD pipeline to upload the template to S3. This is done by setting all steps to manual when releasing. Nothing will automatically deploy. Now go to the `S3 support/scalable` step and deploy that and continue with the remaining steps as normal.
 
 Note there is no Preview step any longer. That step is only in the Template CD pipeline
