@@ -45,6 +45,9 @@ Merge `support/scalable` branch into `support/scalable_marketplace` branch and p
 10. **Marketplace**: [Issue 124](https://github.com/robe070/cookbooks/issues/124)
 Manual step. Submit US AMIs to AWS MP.
 Manually update a copy of the Product Load Form (today's date in the name) with the US AMIs.
+
+So at the end of the Image pipeline, the template in `support/scalable` branch with AUS and US AMIs updated and they have been tested, but not what is in `support/scalable_marketplace` which has only been merged, which should only have the `TemplateUrl` differences.
+
 12. **S3 Upload template**: 
 This is a step that is not in the Image Release pipeline. This step is to execute part of the Template Release pipeline. If this update to the AWS Marketplace listing is just to update the images, use the Template CD pipeline to upload the template to S3. This is done by setting all steps to manual when releasing. Nothing will automatically deploy. Now go to the `S3 support/scalable` step and deploy that and continue with the remaining steps as normal.
 
