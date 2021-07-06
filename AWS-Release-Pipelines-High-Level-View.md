@@ -69,7 +69,7 @@ Test all the variants of the templates using the templates in S3 patch/paas in r
 Merge `support/scalable` into `support/scalable_marketplace`
 All shoe size tests and VPC tests are prerequisites.
 5. **S3 support/scalable**: [Issue 126](https://github.com/robe070/cookbooks/issues/126)
-Use `support/scalable_marketplace` resource to upload this branch's template to S3 support/scalable.  **(Note that the current Template URL for nested templates uses the support/scalable/marketplace folder so that needs to be changed)**
+Use `support/scalable_marketplace` resource to upload this branch's templates to S3 support/scalable.
 6. **Validate Template URL**: [Issue 130](https://github.com/robe070/cookbooks/issues/130)
 Test the Small Size template only using the templates in S3 support/scalable using region us-east-1. This validates that the template URLs are correct for publication.
 7. **Submit to AWS & Wait for Preview**: 
